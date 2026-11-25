@@ -1,4 +1,4 @@
-# What's new since 1.0.8
+# What's new since 1.0.9
 
 Hand-written notes for the next release. The release workflow uses the bullets
 below as the "Changes" section of the GitHub release and the post-update page
@@ -6,5 +6,4 @@ below as the "Changes" section of the GitHub release and the post-update page
 the previous tag, so a stale file after a release is ignored and the commit
 list is used instead. Rewrite the heading and the bullets for each release.
 
-- **Netflix and other DRM sites now play.** Cthulhu has always asked Mozilla for its media plugins under its own version number instead of Firefox's, so the server sent none: Widevine never installed, and Netflix, Disney+ and the like sat on "installing components needed to play the audio or video on this page" before calling the browser unsupported. It now asks as the Firefox it is built on, so Widevine downloads by itself right after this update (if Netflix still says it is installing components, give it a minute and reload). H.264 for video calls (OpenH264) arrives the same way.
-- **Security: built on Firefox ESR 153.5.1** (was 153.5.0), with Mozilla's latest fixes for that line.
+- **Idle tabs go to sleep, so memory stops creeping up.** A background tab you haven't looked at for 30 minutes is unloaded: it stays in the tab strip with its title and icon and reloads when you click it. Pinned tabs, private tabs, and anything playing sound, in picture-in-picture or in a call are never touched, and neither is a page that warns you about unsaved changes. Change the time with `cthulhu.tabsleep.minutes` in `about:config` (0 turns it off). Cthulhu on macOS also now reacts when the system runs critically low on memory, unloading the least recently used tab or freeing caches; Firefox only does that on its Nightly builds.

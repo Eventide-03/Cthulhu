@@ -1,0 +1,6 @@
+{
+  "id": "tab-sleep",
+  "enabled": true,
+  "mount": "browser-window",
+  "js": "tab-sleep.js"
+}

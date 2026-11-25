@@ -122,6 +122,20 @@ pref("cthulhu.ambient.weather.enabled", true);
 // Documented in PRIVACY.md.
 pref("cthulhu.favicons.remote", true);
 
+// -- Memory: put idle tabs to sleep --
+// A background tab not looked at for this many minutes is unloaded (it stays
+// in the strip and reloads when selected). Pinned, private, playing and
+// in-a-call tabs are never touched, nor is a page with unsaved work that asks
+// before it is left. 0 turns it off. See content/modules/tab-sleep/.
+pref("cthulhu.tabsleep.minutes", 30);
+
+// And answer macOS when it says memory is critical. Firefox has the response
+// built in -- unload the least recently used tab, or if none can go, tell
+// every process to drop caches and collect garbage -- but only Nightly turns
+// it on; release builds ship 0 (record it and do nothing), so a Mac deep in
+// swap got no help from the browser at all. 3 = both responses.
+pref("browser.lowMemoryResponseMask", 3);
+
 // -- Share a tab's audio with a screen share --
 // Firefox's getDisplayMedia ignores the audio constraint entirely, so sharing
 // a film in a Firefox tab is always silent. With this on, a screen share from
